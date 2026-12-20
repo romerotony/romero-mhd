@@ -1,0 +1,49 @@
+# Deterministic 2D Rayleigh–Taylor initial condition for romero-mhd.
+<job>
+problem_id = rt
+
+<parthenon/output1>
+file_type = hst
+dt        = 0.01
+
+<parthenon/output2>
+file_type = hdf5
+variables = prim
+dt        = 0.1
+
+<parthenon/time>
+cfl        = 0.4
+tlim       = 16
+integrator = vl2
+ncycle_out = 1
+
+<parthenon/mesh>
+nghost = 2
+
+nx1    = 100
+x1min  = -0.16666667
+x1max  = 0.16666667
+ix1_bc = periodic
+ox1_bc = periodic
+
+nx2    = 200
+x2min  = -0.5
+x2max  = 0.5
+ix2_bc = project_pressure_reflect
+ox2_bc = project_pressure_reflect
+
+nx3    = 1
+x3min  = -0.5
+x3max  = 0.5
+ix3_bc = periodic
+ox3_bc = periodic
+
+<hydro>
+riemann        = hllc
+reconstruction = plm
+gamma          = 1.4
+
+<problem/rt>
+perturb_amp   = 0.01
+rho_ratio     = 2.0
+const_a       = -0.1

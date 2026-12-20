@@ -1,0 +1,12 @@
+[workspace]
+name = "romero-mhd"
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "linux-64"]
+
+[dependencies]
+python = "3.14.*"
+numpy = ">=2,<3"
+h5py = ">=3,<4"
+matplotlib-base = ">=3,<4"
+cmasher = ">=1,<2"
+seaborn = ">=0.13.2,<0.14"

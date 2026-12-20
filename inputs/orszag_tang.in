@@ -1,0 +1,47 @@
+# Orszag–Tang vortex adapted from AthenaPK.
+# Copyright (c) 2023, Athena Parthenon Collaboration. All rights reserved.
+# Licensed under the 3-Clause BSD License; see LICENSE.
+<job>
+problem_id = orszag_tang
+
+<parthenon/output1>
+file_type = hst
+dt        = 0.1
+
+<parthenon/output2>
+file_type = hdf5
+variables = prim, Bface
+dt        = 0.01
+
+<parthenon/time>
+cfl        = 0.4
+tlim       = 1.0
+integrator = rk2
+ncycle_out = 0
+
+<parthenon/mesh>
+refinement = none
+nghost     = 2
+nx1        = 256
+x1min      = -0.5
+x1max      = 0.5
+ix1_bc     = periodic
+ox1_bc     = periodic
+nx2        = 256
+x2min      = -0.5
+x2max      = 0.5
+ix2_bc     = periodic
+ox2_bc     = periodic
+nx3        = 1
+x3min      = -0.5
+x3max      = 0.5
+
+<parthenon/meshblock>
+nx1 = 64
+nx2 = 64
+
+<hydro>
+fluid          = ctmhd
+riemann        = hlld
+reconstruction = plm
+gamma          = 1.666666666666667
